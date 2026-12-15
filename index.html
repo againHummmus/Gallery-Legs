@@ -20,6 +20,8 @@
     <!-- The visitor, drawn over the plaques -->
     <canvas id="figure" aria-hidden="true"></canvas>
     <div id="fade" aria-hidden="true"></div>
+    <!-- A ticket torn off as everything loads, see loading.js -->
+    <div id="loading"><ticket-loader progress="0"></ticket-loader></div>
     <!-- The information page, hung on the wall above the paintings by info.js -->
     <article class="info-text" aria-label="About this site">
       <div class="info-mark" aria-hidden="true">i</div>
@@ -33,6 +35,6 @@
       <p>The site remembers where you stopped (in a cookie on your device), so next time you continue from the same painting. Nothing else is stored or tracked.</p>
       <p class="info-credits">Made by Yana Pridannikova · contact <a href="mailto:ahhummmus@gmail.com">ahhummmus@gmail.com</a></p>
     </article>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/start.js"></script>
   </body>
 </html>

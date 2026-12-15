@@ -194,6 +194,7 @@ export class Gallery {
       await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
     }
     // Out of attempts: the blurred preview stays on the wall.
+    item.gaveUp = true;
   }
 
   /** Swaps in the sharpest available image. The current one stays until it arrives. */
@@ -261,6 +262,13 @@ export class Gallery {
     const lefts = [];
     for (const item of this.#shown) if (item.doorway) lefts.push(item.x + item.width / 2 + DOOR_OFFSET);
     return lefts.sort((a, b) => Math.abs(a - viewerX) - Math.abs(b - viewerX));
+  }
+
+  /** The share of works in sight that hang in full quality, or never will. */
+  loadedInSight(viewerX) {
+    const inSight = this.items.filter((item) => Math.abs(item.x - viewerX) < (this.viewWidth + item.width) / 2);
+    if (!inSight.length) return 0;
+    return inSight.filter((item) => item.gaveUp || item.painting?.quality >= QUALITY.wall).length / inSight.length;
   }
 
   /** Takes everything off the wall. The gallery is not used after this. */

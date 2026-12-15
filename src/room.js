@@ -7,8 +7,8 @@ const SKIRTING_HEIGHT = 18; // units
 const PARQUET_TILE = Math.round((1536 * 26) / 90);
 const PARQUET_PERIOD = PARQUET_TILE; // the pattern repeats along x once per tile
 
-function loadParquet(renderer) {
-  const texture = new THREE.TextureLoader().load(parquetUrl);
+function loadParquet(renderer, onLoad, onError) {
+  const texture = new THREE.TextureLoader().load(parquetUrl, onLoad, undefined, onError);
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -59,6 +59,8 @@ export function createRoom(scene, renderer, { wallHeight, viewHeight }) {
   const uLift = { value: 0 }; // 0: the light on the paintings, 1: on the wall above them
   const uDoors = { value: new Array(MAX_DOORS).fill(NO_DOOR) };
   const floorHeight = viewHeight - wallHeight;
+  let parquet;
+  const ready = new Promise((resolve, reject) => (parquet = loadParquet(renderer, resolve, reject)));
 
   const wall = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
@@ -104,7 +106,7 @@ export function createRoom(scene, renderer, { wallHeight, viewHeight }) {
         uViewWidth,
         uSize: { value: new THREE.Vector2(1, floorHeight + RISE) },
         uScroll: { value: 0 },
-        uParquet: { value: loadParquet(renderer) },
+        uParquet: { value: parquet },
         uDoors,
       },
       // Like the others, but y counts from the wall's foot, the mesh reaching RISE above it.
@@ -169,6 +171,7 @@ export function createRoom(scene, renderer, { wallHeight, viewHeight }) {
   scene.add(wall, floor, skirting);
 
   return {
+    ready, // resolves once the parquet is laid
     /** doorLefts: left edges of the doorways in sight, in world units. */
     /** lift: how far the light has risen to the wall above the paintings, 0..1. */
     update(x, viewWidth, doorLefts = [], lift = 0) {

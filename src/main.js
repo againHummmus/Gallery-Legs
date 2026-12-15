@@ -3,7 +3,9 @@ import { Controls } from './controls.js';
 import { Feed } from './feed.js';
 import { CLOSE_UP_WIDTHS, GAP, Gallery } from './gallery.js';
 import { FIRST_HALL, hallByKey } from './halls.js';
+import { loadFixtures } from './fixtures.js';
 import { createInfo } from './info.js';
+import { shareOf, showLoading } from './loading.js';
 import { loadPlace, savePlace } from './place.js';
 import { Plaques } from './plaques.js';
 import { createRoom } from './room.js';
@@ -83,7 +85,7 @@ const remember = () => placed && savePlace(hall, gallery.items[gallery.current],
 addEventListener('pagehide', remember);
 
 const fade = document.querySelector('#fade');
-let entering = false;
+let entering = true; // at first, until the ticket is torn
 
 /** Walks through a doorway: the screen goes dark, and the next hall begins. */
 async function enter(nextHall) {
@@ -105,7 +107,13 @@ async function enter(nextHall) {
 const room = createRoom(scene, renderer, { wallHeight: WALL_HEIGHT, viewHeight: VIEW_HEIGHT });
 const plaques = new Plaques(document.querySelector('#plaques'));
 let walker = null;
-Walker.create(figureScene, figureRenderer).then((created) => (walker = created));
+const walkerReady = Walker.create(figureScene, figureRenderer).then((created) => (walker = created));
+
+showLoading([
+  { weight: 2, loaded: shareOf([walkerReady, room.ready, ...loadFixtures(), document.fonts.ready]) },
+  { weight: 2, loaded: () => Number(placed) }, // the list of works
+  { weight: 4, loaded: () => (placed ? gallery.loadedInSight(x) : 0) },
+]).then(() => (entering = false));
 
 addEventListener('resize', () => {
   fit();

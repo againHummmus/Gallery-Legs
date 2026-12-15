@@ -224,3 +224,23 @@ body.info-shown .info-open {
   visibility: hidden;
 }
 
+/* The ticket in the middle of the screen while everything loads. */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  background: #384639;
+  transition: opacity 0.5s;
+}
+
+#loading.open {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading ticket-loader {
+  width: min(240px, 64vw);
+}
