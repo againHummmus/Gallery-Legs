@@ -1,0 +1,225 @@
+@import '@fontsource-variable/libre-franklin';
+@import '@fontsource-variable/42dot-sans';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #384639;
+  overscroll-behavior: none;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The visitor's own layer, above the plaques. Clicks go through to the scene. */
+#figure {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Wall plaques, hung and scaled from plaques.js. Sizes are in plaque pixels:
+   8 of them make a world unit. */
+#plaques {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.plaque {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  padding: 22px 26px 24px;
+  /* Deliberately not quite opaque. Under an opaque element Chrome skips drawing
+     the hidden part of the canvas, but at times cuts the hole in the vertically
+     mirrored place, where the page background then shows through. */
+  background: rgb(247 245 240 / 0.99);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+  color: #1c1c1a;
+  font: 400 17px/1.3 'Libre Franklin Variable', 'Franklin Gothic Medium', Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.plaque p + p {
+  margin-top: 2px;
+}
+
+.plaque-artist {
+  font-weight: 650;
+}
+
+.plaque-life,
+.plaque-date,
+.plaque-medium {
+  font-size: 14px;
+  color: #55534d;
+}
+
+.plaque-title {
+  margin-top: 14px !important;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+/* Sign pointing to the next hall's doorway, from the design: 140 by 29 units. */
+.door-sign {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding-right: 14%; /* centred on the panel, without its point */
+  background: rgb(217 217 217 / 0.99);
+  clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%);
+  color: #000;
+  font: 500 96px/1 'Libre Franklin Variable', 'Franklin Gothic Medium', Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.door-sign svg {
+  width: 157px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* Between halls */
+#fade {
+  position: fixed;
+  inset: 0;
+  background: #1d211d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#fade.shut {
+  opacity: 1;
+}
+
+/* --- Information page and its buttons (from the design) --- */
+
+:root {
+  --pale: #d8efbb;
+  --text-font: '42dot Sans Variable', Arial, sans-serif;
+}
+
+/* Written on the wall above the paintings, hung and scaled from info.js. */
+.info-text {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 630px;
+  transform-origin: 0 0;
+  color: var(--pale);
+  font: 300 16px/1.2 var(--text-font);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.info-text h1,
+.info-text h2 {
+  font: inherit;
+  font-weight: 700;
+}
+
+.info-text h2 {
+  margin-top: 1.2em;
+}
+
+.info-text .info-credits {
+  margin-top: 1.2em;
+}
+
+.info-text a {
+  color: inherit;
+}
+
+.info-mark {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 59px;
+  border: 1px solid var(--pale);
+  border-radius: 50%;
+  font: 300 24px/30px 'Libre Franklin Variable', Arial, sans-serif;
+}
+
+.info-open,
+.info-back {
+  position: fixed;
+  top: 16px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.info-open {
+  left: 17px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--pale);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pale);
+  font: 300 24px/30px 'Libre Franklin Variable', Arial, sans-serif;
+}
+
+.info-open:hover,
+.info-open:focus-visible {
+  background: rgb(216 239 187 / 0.12);
+}
+
+/* The door sign, turned to point back down. 140 by 29, the point 14% of it. */
+.info-back {
+  left: 19px;
+  top: 17px;
+  width: 140px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-left: 20px; /* centred on the body, without the point */
+  background: #d9d9d9;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+  color: #000;
+  font: 400 12px/1 'Libre Franklin Variable', Arial, sans-serif;
+}
+
+.info-back svg {
+  width: 17px;
+  fill: currentColor;
+}
+
+.info-back:hover,
+.info-back:focus-visible {
+  background: #ececec;
+}
+
+body:not(.info-shown) .info-back,
+body.info-shown .info-open {
+  opacity: 0;
+  visibility: hidden;
+}
+

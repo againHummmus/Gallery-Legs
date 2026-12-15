@@ -1,0 +1,22 @@
+{
+  "name": "museum-of-modern-arts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pages:dev": "vite build && wrangler pages dev",
+    "deploy": "vite build && wrangler pages deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/42dot-sans": "^5.3.1",
+    "@fontsource-variable/libre-franklin": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3",
+    "wrangler": "^4.173.1"
+  }
+}

@@ -1,0 +1,12 @@
+<svg width="473" height="939" viewBox="0 0 473 939" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The floor between the jambs is left out: the room draws its parquet there, 90 units up. -->
+<path fill-rule="evenodd" d="M0 0H473V939H0Z M84 849H414L473 939H0Z" fill="#070807"/>
+<path d="M0 0H84V849L0 939Z" fill="#1F271F"/>
+<path d="M414 0H473V939L414 849Z" fill="#171D17"/>
+<!-- Skirting along the jambs' feet, going away with them. -->
+<!-- Flat shaded side faces with a hard lit ledge on top, like the wall skirting. -->
+<path d="M0 939L84 849V832.73L0 921Z" fill="#2E2016"/>
+<path d="M473 939L414 849V832.73L473 921Z" fill="#2E2016"/>
+<path d="M0 921L84 832.73V835.5L0 924.6Z" fill="#6B4A32"/>
+<path d="M473 921L414 832.73V835.5L473 924.6Z" fill="#6B4A32"/>
+</svg>

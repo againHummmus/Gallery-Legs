@@ -1,0 +1,6 @@
+# Cloudflare Pages: the built site from dist/, plus the proxy in functions/.
+# AIC_USER_AGENT is set in the dashboard (Settings → Variables and Secrets),
+# or in .dev.vars for `npm run pages:dev`.
+name = "museum-walk"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-09-01"
