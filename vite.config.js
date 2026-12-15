@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 // requests. The API docs ask clients to identify themselves with this header
 // (https://api.artic.edu/docs/#authentication). A browser can't send it to the
 // image host directly because the CORS preflight is challenged, hence the proxy.
-const AIC_USER_AGENT = process.env.AIC_USER_AGENT || 'gallery-walk';
+const AIC_USER_AGENT = process.env.AIC_USER_AGENT || 'gallery-legs';
 
 const aic = (target, prefix) => ({
   target,

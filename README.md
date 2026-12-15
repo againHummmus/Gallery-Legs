@@ -1,4 +1,4 @@
-# Museum walk
+# Gallery Legs
 
 An endless gallery wall with public domain paintings from the
 [Art Institute of Chicago API](https://api.artic.edu/docs/), built with three.js.

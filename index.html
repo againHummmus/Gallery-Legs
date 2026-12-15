@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#384639" />
-    <title>Museum walk</title>
+    <title>Gallery Legs — an endless museum walk</title>
+    <meta name="description" content="Stroll along an endless museum wall hung with public domain paintings from the Art Institute of Chicago. Click any work to look at it up close." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gallery Legs" />
+    <meta property="og:title" content="Gallery Legs — an endless museum walk" />
+    <meta property="og:description" content="Stroll along an endless museum wall hung with public domain paintings from the Art Institute of Chicago." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/man/idle.svg" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -14,6 +20,19 @@
     <!-- The visitor, drawn over the plaques -->
     <canvas id="figure" aria-hidden="true"></canvas>
     <div id="fade" aria-hidden="true"></div>
+    <!-- The information page, hung on the wall above the paintings by info.js -->
+    <article class="info-text" aria-label="About this site">
+      <div class="info-mark" aria-hidden="true">i</div>
+      <h1>Gallery Legs</h1>
+      <p>Welcome! This is an endless wall of a museum you can stroll along. The works are public domain pieces from the collection of the Art Institute of Chicago.</p>
+      <h2>How to walk</h2>
+      <p>A / D, the arrow keys or the mouse wheel. On a phone, hold the left or right side of the screen. Click a painting to step closer, then scroll to look at the details. Click again to step back. Click the small label next to a work to read it.</p>
+      <h2>The collection</h2>
+      <p>Images and data come from the <a href="https://api.artic.edu/docs/" target="_blank" rel="noopener">Art Institute of Chicago API</a>. All works shown are in the public domain. This is an independent project, not affiliated with the museum.</p>
+      <h2>Your visit</h2>
+      <p>The site remembers where you stopped (in a cookie on your device), so next time you continue from the same painting. Nothing else is stored or tracked.</p>
+      <p class="info-credits">Made by Yana Pridannikova · contact <a href="mailto:ahhummmus@gmail.com">ahhummmus@gmail.com</a></p>
+    </article>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@
 // (https://api.artic.edu/docs/#authentication). A browser can't add that header
 // itself, so the site asks this function, on its own domain, instead.
 
-const DEFAULT_USER_AGENT = 'gallery-walk';
+const DEFAULT_USER_AGENT = 'gallery-legs';
 
 /**
  * @param context Pages Functions context
