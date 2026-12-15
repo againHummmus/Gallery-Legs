@@ -4,7 +4,7 @@ import { Feed } from './feed.js';
 import { CLOSE_UP_WIDTHS, GAP, Gallery } from './gallery.js';
 import { FIRST_HALL, hallByKey } from './halls.js';
 import { loadFixtures } from './fixtures.js';
-import { createInfo } from './info.js';
+import { INFO_TOP, createInfo } from './info.js';
 import { shareOf, showLoading } from './loading.js';
 import { loadPlace, savePlace } from './place.js';
 import { Plaques } from './plaques.js';
@@ -22,6 +22,8 @@ const MAX_STRETCH = 1.5; // screen pixels per image pixel at the closest: no clo
 const WHEEL_ZOOM = 0.0015; // zoom per pixel of wheel travel, exponential
 const ZOOM_SPEED = 9; // how quickly the view follows the wheel, per second
 const PLAQUE_FILL = 0.28; // share of the screen a plaque looked at up close takes, with the painting's edge in view
+const PLAQUE_TEXT = 17 / 8; // units: the plaque's main text, 17px at 8 plaque pixels a unit
+const MIN_PLAQUE_TEXT = 16; // screen pixels it is shown at up close, at least, as far as the screen allows
 const MAX_PLAQUE_ZOOM = 2; // its text is already readable, the wheel only brings it a little closer
 const SAVE_INTERVAL = 1; // seconds between remembering where the visitor stands
 
@@ -162,14 +164,17 @@ function read(open) {
 /** The whole painting as large as fits, or a plaque large enough to read. */
 function closeUp(item) {
   const padding = Math.min(32, innerWidth * 0.04);
-  const fill = item.isPlaque ? PLAQUE_FILL : 1;
-  const size = Math.min(
-    1,
+  // Visible share of the view at which the item takes `fill` of the screen.
+  const sizeFor = (fill) =>
     Math.max(
       (item.width * scale) / ((innerWidth - padding * 2) * fill),
       (item.height * scale) / ((innerHeight - padding * 2) * fill),
-    ),
-  );
+    );
+  let size = sizeFor(1);
+  // A plaque takes a part of the screen, with the painting's edge in view. On a small
+  // screen that leaves its text too small, so it comes closer, up to filling the screen.
+  if (item.isPlaque) size = Math.max(size, Math.min(sizeFor(PLAQUE_FILL), (scale * PLAQUE_TEXT) / MIN_PLAQUE_TEXT));
+  size = Math.min(1, size);
   const half = (VIEW_HEIGHT / 2) * size;
   return { x: item.x, y: Math.min(-half, Math.max(half - VIEW_HEIGHT, item.y)), size };
 }
@@ -208,6 +213,18 @@ function zoomAt(screenX, screenY, factor) {
   const nextSize = base.size / next;
   const view = withinPainting({ x: pointX - dx * nextSize, y: pointY + dy * nextSize, size: nextSize }, base);
   Object.assign(target, { zoom: next, x: view.x, y: view.y });
+}
+
+/** Moves a zoomed-in close-up by screen pixels, as if dragging the painting. */
+function panBy(dx, dy) {
+  const { target } = zoom;
+  if (target.zoom <= 1) return false;
+  const base = closeUp(focused);
+  const size = base.size / target.zoom;
+  const moved = { x: target.x - (dx * size) / scale, y: target.y + (dy * size) / scale, size };
+  const view = withinPainting(moved, base);
+  Object.assign(target, { x: view.x, y: view.y });
+  return true;
 }
 
 /** The close-up as far as the wheel has brought it, eased. */
@@ -264,6 +281,14 @@ const controls = new Controls(canvas, {
     else focus(target);
   },
   // Over a close-up the wheel zooms instead of walking.
+  // Two fingers over a close-up zoom it, like the wheel, and move it along.
+  onPinch: (factor, screenX, screenY, dx, dy) => {
+    if (!focused || reading) return;
+    zoomAt(screenX, screenY, factor);
+    panBy(dx, dy);
+  },
+  // Dragging a zoomed-in close-up moves it instead of stepping back.
+  onDrag: (dx, dy) => Boolean(focused) && !reading && panBy(dx, dy),
   onWheel: (event) => {
     if (reading) return true; // no walking off while reading
     if (!focused) return false;
@@ -306,7 +331,7 @@ renderer.setAnimationLoop(() => {
   updateCamera(delta);
   room.update(x, viewWidth, gallery.doorLefts(x), view.lift);
   plaques.update(gallery.items, gallery.current, toScreenX, toScreenY, scale / view.size);
-  info.update(reading ? readingX : x, toScreenX, toScreenY, scale / view.size);
+  info.update(reading ? readingX : x, toScreenX, toScreenY, scale, (VIEW_HEIGHT / 2 - INFO_TOP) * scale + innerHeight / 2);
   // Step out of the way if standing in front of what is being looked at.
   walker?.fade(!(focused && walker.covers(x, focused, 0)), delta);
   walker?.update(x, direction, delta);

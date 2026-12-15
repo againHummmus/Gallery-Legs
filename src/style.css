@@ -136,6 +136,9 @@ body {
   text-align: center;
   pointer-events: auto;
   visibility: hidden; /* until info.js hangs it */
+  overflow-y: auto; /* on a small screen, when it does not fit */
+  overscroll-behavior: contain;
+  scrollbar-width: none; /* scrolled by touch; a bar would cut into the centred lines */
 }
 
 .info-text h1,
